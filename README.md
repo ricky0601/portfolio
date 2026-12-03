@@ -5,18 +5,26 @@
 - 배포 도메인: https://1dg-portfolio.netlify.app/
 - 이메일: movegun0601@gmail.com
 - GitHub: https://github.com/ricky0601
-- Velog: https://velog.io/@ricky0601/posts
+- 블로그: https://ricky0601.github.io/
 
 ## 구성
 
-인터랙티브 작업실 → 프로젝트 커버와 스크롤 장면 → 선택형 역량 패널 → 경력·학습 배경을 탐색하는 프로필 → 연락처로 이어지는 단일 페이지입니다. 잉크색·라임 포인트, 대형 타이포그래피와 격자 캔버스로 구성합니다. Hero에서 화면 구현·오류 대응·검증을 선택하고, 복구 상태와 검증 단계를 직접 전환할 수 있습니다. 데모는 설명용이며 실제 서비스나 테스트를 실행하지 않습니다.
+소개 → 일하는 방식 → 기술 → 프로젝트 → 소개(경력·학력·교육) → 연락으로 이어지는 단일 페이지입니다. 밝은 배경 하나, 강조색 하나, Pretendard 글꼴과 13/16/20/28px 글자 크기만 쓰는 680px 단일 컬럼으로 구성합니다.
 
-각 프로젝트는 기여·기술·제약·근거를 먼저 요약하고, **배경 → 과제 → 실행과 판단 → 검증 또는 관찰 결과 → 회고와 다음 과제** 순서로 설명합니다. 두 프로젝트 사례는 스크롤에 따라 고정된 기기 목업(Buddy는 폰, Lokki는 브라우저)의 화면이 바뀌는 장면으로 보여주며, 목업은 설명을 위해 재구성한 화면입니다. 역량과 경력·학력·교육은 선택형 패널로 탐색합니다. 헤더의 모션 멈춤 버튼과 운영체제의 모션 축소 설정으로 자동 애니메이션과 전환 효과를 끌 수 있으며, 정보 탐색과 데모 조작은 유지합니다.
+각 프로젝트는 개요 → 대표 화면 → 5단계 경로 → 돌아보며 순서로 설명합니다. 인터랙션은 스크롤에만 연결되며(CSS scroll-driven animation), 다시 올리면 되돌아갑니다.
+
+- 사례 경로선이 읽는 위치까지 채워지고, 단계 점이 차례로 켜집니다.
+- 대표 화면이 화면에 들어오며 펼쳐집니다.
+- ‘일하는 방식’ 문단이 단어 단위로 채워집니다.
+- Buddy: 배포 후 인증 요청 실패가 반복된 관찰 흐름, 별도 통합 로그인 개선 사례, WebP 용량 막대와 바이트 카운터.
+- Lokki: 브라우저 → 프록시 → Open API 요청 경로, CI 단계 체크.
+
+기본 스타일이 최종 상태이므로, `animation-timeline`을 지원하지 않는 브라우저(예: Firefox)와 모션 축소 설정에서는 완성된 정적 화면이 표시됩니다. 스크롤 감지 JavaScript는 사용하지 않습니다.
 
 - **우리 Buddy**: 사내 그룹웨어 PWA의 프론트엔드 개발·운영 기여. 공개 가능한 업무 범위만 설명하며 내부 소스, 상세 아키텍처, 비공개 지표는 포함하지 않습니다. 단독 개발을 의미하지 않습니다.
 - **Lokki**: 로스트아크 조회·비교·시뮬레이션·계획 도구를 제공하는 공개 개인 프로젝트. [서비스](https://lokki.vercel.app/) · [소스](https://github.com/ricky0601/React_LostArk)
 
-- **이 포트폴리오**: 문서형 UI를 인터랙티브 작업실·스크롤 장면·선택형 패널로 재구성한 웹 프로젝트. 프로젝트 목록에서 이전·현재 UI 구조를 비교할 수 있습니다. 성능·접근성 점수 측정과 자동화 테스트는 다음 과제로 남겨둡니다. [소스](https://github.com/ricky0601/portfolio)
+- **이 사이트**: 장식을 덜어내고 스크롤 인터랙션으로 사례를 읽게 만든 웹 프로젝트. 성능·접근성 점수 측정과 자동화 테스트는 다음 과제로 남겨둡니다. [소스](https://github.com/ricky0601/portfolio)
 
 ## 실행 및 검증
 
@@ -30,18 +38,15 @@ npm run lint
 npm run preview
 ```
 
-React 19, TypeScript, Vite와 plain CSS로 구성하며 추가 UI·애니메이션 라이브러리를 사용하지 않습니다.
+React 19, TypeScript, Vite와 plain CSS로 구성하며, 글꼴(`pretendard`) 외에 추가 UI·애니메이션 라이브러리를 사용하지 않습니다.
 
 ## 파일 구조
 
-- `src/App.tsx`: 시맨틱 페이지 구조, 고정 내비게이션, 푸터
-- `src/components/*Section.tsx`: 히어로, 프로젝트 사례, 역량, 프로필, 연락처
-- `src/components/PortfolioCase.tsx`: 이 포트폴리오의 프로젝트 소개와 이전·현재 UI 비교
-- `src/components/ScrollScene.tsx`: 스크롤 장면 공용 컴포넌트(단계 텍스트와 기기 목업 상태 전환)
-- `src/components/BuddyScene.tsx`, `src/components/LokkiScene.tsx`: 프로젝트별 장면 단계와 목업 화면
-- `src/index.css`: 전역 스타일, 접근성 기본값, 글꼴
-- `src/App.css`: 인터랙티브 작업실, 페이지 디자인과 반응형 레이아웃
-- `src/Scene.css`: 프로젝트 스크롤 장면과 설명용 기기 화면
+- `src/App.tsx`: 페이지 구조, 헤더, 푸터
+- `src/components/*Section.tsx`: 소개, 일하는 방식, 기술, 프로젝트, 경력, 연락
+- `src/components/CaseStudy.tsx`: 프로젝트 사례 공용 컴포넌트(개요·대표 화면·단계 경로·회고)
+- `src/index.css`: 디자인 토큰, 전역 스타일, 접근성 기본값
+- `src/App.css`: 레이아웃과 스크롤 인터랙션(`@supports (animation-timeline: view())` 블록)
 - `src/assets/`: 실제 프로젝트 화면과 프로필 사진
 - `index.html`: 한국어 SEO, Open Graph·Twitter 카드, canonical, Person 구조화 데이터
 - `public/favicon.svg`, `public/favicon.ico`: 브라우저 파비콘
@@ -50,11 +55,9 @@ React 19, TypeScript, Vite와 plain CSS로 구성하며 추가 UI·애니메이�
 - `public/han-donggeon-resume.pdf`: 웹에서 열람하는 공개 이력서
 - `public/sitemap.xml`, `public/robots.txt`: 기존 배포 도메인 유지
 
-기존 섹션별 CSS·styles 폴더 및 사용하지 않는 에셋은 이전 작업 보존을 위해 남아 있을 수 있으나 현재 페이지에서 가져오지 않습니다. Vite는 페이지에서 참조하는 에셋만 번들에 포함합니다.
-
 ## 접근성 및 공개 범위
 
-본문 바로가기, 키보드 포커스, 섹션 제목, 이미지 대체 텍스트, 새 탭 링크 안내와 reduced-motion을 지원합니다. 글꼴은 Google Fonts의 Noto Sans KR을 사용하며 로드할 수 없으면 시스템 글꼴로 표시합니다.
+본문 바로가기, 키보드 포커스, 섹션 제목, 이미지 대체 텍스트, 새 탭 링크 안내와 reduced-motion을 지원합니다. 애니메이션되는 바이트 숫자는 화면 낭독기에 최종 값만 제공합니다. 글꼴은 npm `pretendard` 패키지의 동적 서브셋을 자체 호스팅하며, 로드할 수 없으면 시스템 글꼴로 표시합니다.
 
 수치와 경력 내용은 이번 콘텐츠 작업에 제공된 사실 범위를 사용했습니다. 원본 내부 자료나 외부 서비스 분석 데이터에 대한 독립적인 재검증을 의미하지 않습니다.
 
